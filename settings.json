@@ -1,0 +1,5 @@
+{
+  "retention_days": 365,
+  "data_delay_days": 2,
+  "periods": [1, 7, 30]
+}
