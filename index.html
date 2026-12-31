@@ -1,584 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Wikipedia閲覧数ランキング</title>
+<style>
+:root{--bg:#f4f6f8;--surface:#fff;--text:#20242a;--muted:#68717d;--border:#e1e5eb;--accent:#2457a6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:var(--surface);border-bottom:1px solid var(--border);padding:17px 15px 14px}
+header>div,main{width:min(100% - 22px,850px);margin:0 auto}
+h1{font-size:21px;line-height:1.35;margin:0}
+.subtitle{margin:5px 0 0;color:var(--muted);font-size:12px}
+main{padding:14px 0 38px}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:14px;margin-bottom:12px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.control label{display:block;margin-bottom:5px;color:#46515e;font-size:12px;font-weight:700}
+.control.category{grid-column:1/-1}
+select{width:100%;min-height:43px;padding:8px 10px;border:1px solid #cbd2da;border-radius:9px;background:#fff;color:var(--text);font:inherit}
+.heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+h2{margin:0;font-size:17px}
+.count,.summary{color:var(--muted);font-size:12px}
+.summary{display:flex;flex-wrap:wrap;gap:5px 14px;margin-bottom:9px}
+.status{display:none;margin-bottom:12px;padding:10px 12px;border:1px solid #e8d9a8;border-radius:9px;background:#fff9e9;color:#684f12;font-size:13px}
+.status.show{display:block}
+.status.error{border-color:#e7b8b4;background:#fff1f0;color:#8c2922}
+.ranking-list{margin:0;padding:0;list-style:none}
+.ranking-row{display:grid;grid-template-columns:39px minmax(0,1fr) auto;align-items:center;gap:8px;padding:11px 1px;border-top:1px solid #edf0f3}
+.rank{color:#596575;font-size:14px;font-weight:750;text-align:center;font-variant-numeric:tabular-nums}
+.article-name{color:var(--text);font-weight:650;overflow-wrap:anywhere;text-decoration:none}
+.article-name:hover{color:var(--accent);text-decoration:underline}
+.article-meta{margin-top:2px;color:var(--muted);font-size:11px}
+.views{white-space:nowrap;text-align:right;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.empty{padding:25px 8px;color:var(--muted);text-align:center}
+footer{padding:3px 4px 0;color:var(--muted);font-size:11px;text-align:center}
+@media(max-width:420px){.panel{padding:12px}.ranking-row{grid-template-columns:32px minmax(0,1fr) auto;gap:6px}.views{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div><h1>Wikipedia閲覧数ランキング</h1><p class="subtitle">登録したWikipedia記事の閲覧数を期間別に集計</p></div></header>
+<main>
+<section class="panel" aria-label="ランキングの絞り込み">
+<div class="controls">
+<div class="control"><label for="periodSelect">集計期間</label><select id="periodSelect"></select></div>
+<div class="control"><label for="languageSelect">言語</label><select id="languageSelect"><option value="all">全言語合計</option></select></div>
+<div class="control category"><label for="categorySelect">分類</label><select id="categorySelect"><option value="all">総合ランキング</option></select></div>
+</div>
+</section>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+<section class="panel">
+<div class="heading"><h2 id="rankingTitle">総合ランキング</h2><span id="resultCount" class="count"></span></div>
+<div class="summary"><span id="periodDate"></span><span id="dataStatus"></span></div>
+<ol id="rankingList" class="ranking-list"></ol>
+<div id="emptyMessage" class="empty" hidden>表示できる記事がありません。</div>
+</section>
+<footer>閲覧数データ：Wikimedia Pageviews API</footer>
+</main>
 
-    <!DOCTYPE html>
-    <html>
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <script async defer src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
-        <title>Wikipedia閲覧数ランキング</title>
-        <style>
-            body {
-                font-family: sans-serif;
-                padding: 2em;
-                margin: 0;
-            }
+<!-- RANKING_DATA_START -->
+<!-- RANKING_DATA_END -->
 
-            h1 { margin-top: 2em; }
-            h2 { margin-top: 1.5em; }
+<script>
+(() => {
+"use strict";
+const periodSelect=document.getElementById("periodSelect");
+const languageSelect=document.getElementById("languageSelect");
+const categorySelect=document.getElementById("categorySelect");
+const rankingList=document.getElementById("rankingList");
+const rankingTitle=document.getElementById("rankingTitle");
+const resultCount=document.getElementById("resultCount");
+const periodDate=document.getElementById("periodDate");
+const dataStatus=document.getElementById("dataStatus");
+const statusBox=document.getElementById("status");
+const emptyMessage=document.getElementById("emptyMessage");
+let rankingData=null;
+const categoryMap=new Map();
 
-            .table-wrapper {
-                overflow-x: auto;
-                margin-bottom: 1em;
-            }
-
-            table {
-                border-collapse: collapse;
-                width: 100%;
-                min-width: 300px; /* ← 少し狭くして横スクロールを防ぐ */
-                table-layout: fixed; /* ← 列幅を均等にする */
-            }
-
-            th, td {
-                border: 1px solid #ccc;
-                padding: 8px;
-                text-align: center; /* ← 追加：中央揃え */        
-            }
-
-            th {
-                background-color: #f2f2f2;
-            }
-
-            .day-1 { background-color: #e6f4e6; }
-            .day-7 { background-color: #e6f0fa; }
-            .day-30 { background-color: #fae6e6; }
-
-            @media screen and (max-width: 600px) {
-                body {
-                    padding: 0.5em;
-                }
-                table {
-                    font-size: 0.9em;
-                }
-            }
-        </style>
-    </head>
-
-    <body>
-<p>最終更新: 2026年12月30日 16:30:57</p>
-
-<h1>グループA</h1>
-
-    <h2>日本語版（1日）</h2>
-    <p style="font-size:1em; margin-top:-1em; margin-bottom:1em; color:#444;">
-    集計期間：2026年12月27日（日）9時00分 〜 2026年12月28日（月）8時59分
-</p>
-    <div class="table-wrapper">
-        <table border="1" class="dataframe day-1"><colgroup><col style="width:10%"><col style="width:55%"><col style="width:35%"></colgroup>
-  <thead>
-    <tr style="text-align: right;">
-      <th>順位</th>
-      <th>グループ名</th>
-      <th>日本語の閲覧数</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>1</td>
-      <td>乃木坂46</td>
-      <td>3,634</td>
-    </tr>
-    <tr>
-      <td>2</td>
-      <td>AKB48</td>
-      <td>2,499</td>
-    </tr>
-    <tr>
-      <td>3</td>
-      <td>ME:I</td>
-      <td>1,757</td>
-    </tr>
-    <tr>
-      <td>4</td>
-      <td>NiziU</td>
-      <td>1,569</td>
-    </tr>
-    <tr>
-      <td>5</td>
-      <td>僕が見たかった青空</td>
-      <td>930</td>
-    </tr>
-  </tbody>
-</table>
-    </div>
-
-    <h2>英語版（1日）</h2>
-    <p style="font-size:1em; margin-top:-1em; margin-bottom:1em; color:#444;">
-    集計期間：2026年12月27日（日）9時00分 〜 2026年12月28日（月）8時59分
-</p>
-    <div class="table-wrapper">
-        <table border="1" class="dataframe day-1"><colgroup><col style="width:10%"><col style="width:55%"><col style="width:35%"></colgroup>
-  <thead>
-    <tr style="text-align: right;">
-      <th>順位</th>
-      <th>グループ名</th>
-      <th>英語の閲覧数</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>1</td>
-      <td>AKB48</td>
-      <td>686</td>
-    </tr>
-    <tr>
-      <td>2</td>
-      <td>NiziU</td>
-      <td>266</td>
-    </tr>
-    <tr>
-      <td>3</td>
-      <td>乃木坂46</td>
-      <td>198</td>
-    </tr>
-    <tr>
-      <td>4</td>
-      <td>ME:I</td>
-      <td>16</td>
-    </tr>
-    <tr>
-      <td>5</td>
-      <td>僕が見たかった青空</td>
-      <td>13</td>
-    </tr>
-  </tbody>
-</table>
-    </div>
-
-    <h2>日本語版（7日間）</h2>
-    <p style="font-size:1em; margin-top:-1em; margin-bottom:1em; color:#444;">
-    集計期間：2026年12月21日（月）9時00分 〜 2026年12月28日（月）8時59分
-</p>
-    <div class="table-wrapper">
-        <table border="1" class="dataframe day-7"><colgroup><col style="width:10%"><col style="width:55%"><col style="width:35%"></colgroup>
-  <thead>
-    <tr style="text-align: right;">
-      <th>順位</th>
-      <th>グループ名</th>
-      <th>日本語の閲覧数</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>1</td>
-      <td>NiziU</td>
-      <td>26,353</td>
-    </tr>
-    <tr>
-      <td>2</td>
-      <td>乃木坂46</td>
-      <td>24,757</td>
-    </tr>
-    <tr>
-      <td>3</td>
-      <td>僕が見たかった青空</td>
-      <td>17,011</td>
-    </tr>
-    <tr>
-      <td>4</td>
-      <td>AKB48</td>
-      <td>16,224</td>
-    </tr>
-    <tr>
-      <td>5</td>
-      <td>ME:I</td>
-      <td>14,429</td>
-    </tr>
-  </tbody>
-</table>
-    </div>
-
-    <h2>英語版（7日間）</h2>
-    <p style="font-size:1em; margin-top:-1em; margin-bottom:1em; color:#444;">
-    集計期間：2026年12月21日（月）9時00分 〜 2026年12月28日（月）8時59分
-</p>
-    <div class="table-wrapper">
-        <table border="1" class="dataframe day-7"><colgroup><col style="width:10%"><col style="width:55%"><col style="width:35%"></colgroup>
-  <thead>
-    <tr style="text-align: right;">
-      <th>順位</th>
-      <th>グループ名</th>
-      <th>英語の閲覧数</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>1</td>
-      <td>AKB48</td>
-      <td>5,235</td>
-    </tr>
-    <tr>
-      <td>2</td>
-      <td>NiziU</td>
-      <td>1,475</td>
-    </tr>
-    <tr>
-      <td>3</td>
-      <td>乃木坂46</td>
-      <td>1,425</td>
-    </tr>
-    <tr>
-      <td>4</td>
-      <td>ME:I</td>
-      <td>135</td>
-    </tr>
-    <tr>
-      <td>5</td>
-      <td>僕が見たかった青空</td>
-      <td>105</td>
-    </tr>
-  </tbody>
-</table>
-    </div>
-
-    <h2>日本語版（30日間）</h2>
-    <p style="font-size:1em; margin-top:-1em; margin-bottom:1em; color:#444;">
-    集計期間：2026年11月28日（土）9時00分 〜 2026年12月28日（月）8時59分
-</p>
-    <div class="table-wrapper">
-        <table border="1" class="dataframe day-30"><colgroup><col style="width:10%"><col style="width:55%"><col style="width:35%"></colgroup>
-  <thead>
-    <tr style="text-align: right;">
-      <th>順位</th>
-      <th>グループ名</th>
-      <th>日本語の閲覧数</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>1</td>
-      <td>ME:I</td>
-      <td>208,061</td>
-    </tr>
-    <tr>
-      <td>2</td>
-      <td>乃木坂46</td>
-      <td>114,306</td>
-    </tr>
-    <tr>
-      <td>3</td>
-      <td>NiziU</td>
-      <td>97,725</td>
-    </tr>
-    <tr>
-      <td>4</td>
-      <td>AKB48</td>
-      <td>76,023</td>
-    </tr>
-    <tr>
-      <td>5</td>
-      <td>僕が見たかった青空</td>
-      <td>29,381</td>
-    </tr>
-  </tbody>
-</table>
-    </div>
-
-    <h2>英語版（30日間）</h2>
-    <p style="font-size:1em; margin-top:-1em; margin-bottom:1em; color:#444;">
-    集計期間：2026年11月28日（土）9時00分 〜 2026年12月28日（月）8時59分
-</p>
-    <div class="table-wrapper">
-        <table border="1" class="dataframe day-30"><colgroup><col style="width:10%"><col style="width:55%"><col style="width:35%"></colgroup>
-  <thead>
-    <tr style="text-align: right;">
-      <th>順位</th>
-      <th>グループ名</th>
-      <th>英語の閲覧数</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>1</td>
-      <td>AKB48</td>
-      <td>28,730</td>
-    </tr>
-    <tr>
-      <td>2</td>
-      <td>NiziU</td>
-      <td>6,828</td>
-    </tr>
-    <tr>
-      <td>3</td>
-      <td>乃木坂46</td>
-      <td>6,571</td>
-    </tr>
-    <tr>
-      <td>4</td>
-      <td>ME:I</td>
-      <td>775</td>
-    </tr>
-    <tr>
-      <td>5</td>
-      <td>僕が見たかった青空</td>
-      <td>447</td>
-    </tr>
-  </tbody>
-</table>
-    </div>
-
-
-<h1>グループB</h1>
-
-    <h2>日本語版（1日）</h2>
-    <p style="font-size:1em; margin-top:-1em; margin-bottom:1em; color:#444;">
-    集計期間：2026年12月27日（日）9時00分 〜 2026年12月28日（月）8時59分
-</p>
-    <div class="table-wrapper">
-        <table border="1" class="dataframe day-1"><colgroup><col style="width:10%"><col style="width:55%"><col style="width:35%"></colgroup>
-  <thead>
-    <tr style="text-align: right;">
-      <th>順位</th>
-      <th>グループ名</th>
-      <th>日本語の閲覧数</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>1</td>
-      <td>ILLIT</td>
-      <td>11,653</td>
-    </tr>
-    <tr>
-      <td>2</td>
-      <td>LE SSERAFIM</td>
-      <td>1,508</td>
-    </tr>
-    <tr>
-      <td>3</td>
-      <td>NewJeans</td>
-      <td>1,214</td>
-    </tr>
-    <tr>
-      <td>4</td>
-      <td>IVE</td>
-      <td>1,200</td>
-    </tr>
-    <tr>
-      <td>5</td>
-      <td>Kep1er</td>
-      <td>689</td>
-    </tr>
-  </tbody>
-</table>
-    </div>
-
-    <h2>英語版（1日）</h2>
-    <p style="font-size:1em; margin-top:-1em; margin-bottom:1em; color:#444;">
-    集計期間：2026年12月27日（日）9時00分 〜 2026年12月28日（月）8時59分
-</p>
-    <div class="table-wrapper">
-        <table border="1" class="dataframe day-1"><colgroup><col style="width:10%"><col style="width:55%"><col style="width:35%"></colgroup>
-  <thead>
-    <tr style="text-align: right;">
-      <th>順位</th>
-      <th>グループ名</th>
-      <th>英語の閲覧数</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>1</td>
-      <td>NewJeans</td>
-      <td>3,349</td>
-    </tr>
-    <tr>
-      <td>2</td>
-      <td>ILLIT</td>
-      <td>2,453</td>
-    </tr>
-    <tr>
-      <td>3</td>
-      <td>LE SSERAFIM</td>
-      <td>1,736</td>
-    </tr>
-    <tr>
-      <td>4</td>
-      <td>IVE</td>
-      <td>1,315</td>
-    </tr>
-    <tr>
-      <td>5</td>
-      <td>Kep1er</td>
-      <td>339</td>
-    </tr>
-  </tbody>
-</table>
-    </div>
-
-    <h2>日本語版（7日間）</h2>
-    <p style="font-size:1em; margin-top:-1em; margin-bottom:1em; color:#444;">
-    集計期間：2026年12月21日（月）9時00分 〜 2026年12月28日（月）8時59分
-</p>
-    <div class="table-wrapper">
-        <table border="1" class="dataframe day-7"><colgroup><col style="width:10%"><col style="width:55%"><col style="width:35%"></colgroup>
-  <thead>
-    <tr style="text-align: right;">
-      <th>順位</th>
-      <th>グループ名</th>
-      <th>日本語の閲覧数</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>1</td>
-      <td>ILLIT</td>
-      <td>91,207</td>
-    </tr>
-    <tr>
-      <td>2</td>
-      <td>LE SSERAFIM</td>
-      <td>17,573</td>
-    </tr>
-    <tr>
-      <td>3</td>
-      <td>NewJeans</td>
-      <td>9,106</td>
-    </tr>
-    <tr>
-      <td>4</td>
-      <td>IVE</td>
-      <td>8,480</td>
-    </tr>
-    <tr>
-      <td>5</td>
-      <td>Kep1er</td>
-      <td>5,155</td>
-    </tr>
-  </tbody>
-</table>
-    </div>
-
-    <h2>英語版（7日間）</h2>
-    <p style="font-size:1em; margin-top:-1em; margin-bottom:1em; color:#444;">
-    集計期間：2026年12月21日（月）9時00分 〜 2026年12月28日（月）8時59分
-</p>
-    <div class="table-wrapper">
-        <table border="1" class="dataframe day-7"><colgroup><col style="width:10%"><col style="width:55%"><col style="width:35%"></colgroup>
-  <thead>
-    <tr style="text-align: right;">
-      <th>順位</th>
-      <th>グループ名</th>
-      <th>英語の閲覧数</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>1</td>
-      <td>NewJeans</td>
-      <td>17,890</td>
-    </tr>
-    <tr>
-      <td>2</td>
-      <td>ILLIT</td>
-      <td>15,907</td>
-    </tr>
-    <tr>
-      <td>3</td>
-      <td>LE SSERAFIM</td>
-      <td>11,429</td>
-    </tr>
-    <tr>
-      <td>4</td>
-      <td>IVE</td>
-      <td>8,086</td>
-    </tr>
-    <tr>
-      <td>5</td>
-      <td>Kep1er</td>
-      <td>2,259</td>
-    </tr>
-  </tbody>
-</table>
-    </div>
-
-    <h2>日本語版（30日間）</h2>
-    <p style="font-size:1em; margin-top:-1em; margin-bottom:1em; color:#444;">
-    集計期間：2026年11月28日（土）9時00分 〜 2026年12月28日（月）8時59分
-</p>
-    <div class="table-wrapper">
-        <table border="1" class="dataframe day-30"><colgroup><col style="width:10%"><col style="width:55%"><col style="width:35%"></colgroup>
-  <thead>
-    <tr style="text-align: right;">
-      <th>順位</th>
-      <th>グループ名</th>
-      <th>日本語の閲覧数</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>1</td>
-      <td>ILLIT</td>
-      <td>429,074</td>
-    </tr>
-    <tr>
-      <td>2</td>
-      <td>LE SSERAFIM</td>
-      <td>61,077</td>
-    </tr>
-    <tr>
-      <td>3</td>
-      <td>NewJeans</td>
-      <td>55,922</td>
-    </tr>
-    <tr>
-      <td>4</td>
-      <td>IVE</td>
-      <td>36,564</td>
-    </tr>
-    <tr>
-      <td>5</td>
-      <td>Kep1er</td>
-      <td>20,487</td>
-    </tr>
-  </tbody>
-</table>
-    </div>
-
-    <h2>英語版（30日間）</h2>
-    <p style="font-size:1em; margin-top:-1em; margin-bottom:1em; color:#444;">
-    集計期間：2026年11月28日（土）9時00分 〜 2026年12月28日（月）8時59分
-</p>
-    <div class="table-wrapper">
-        <table border="1" class="dataframe day-30"><colgroup><col style="width:10%"><col style="width:55%"><col style="width:35%"></colgroup>
-  <thead>
-    <tr style="text-align: right;">
-      <th>順位</th>
-      <th>グループ名</th>
-      <th>英語の閲覧数</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>1</td>
-      <td>NewJeans</td>
-      <td>126,312</td>
-    </tr>
-    <tr>
-      <td>2</td>
-      <td>ILLIT</td>
-      <td>70,699</td>
-    </tr>
-    <tr>
-      <td>3</td>
-      <td>LE SSERAFIM</td>
-      <td>49,761</td>
-    </tr>
-    <tr>
-      <td>4</td>
-      <td>IVE</td>
-      <td>36,052</td>
-    </tr>
-    <tr>
-      <td>5</td>
-      <td>Kep1er</td>
-      <td>9,122</td>
-    </tr>
-  </tbody>
-</table>
-    </div>
-
-                    
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function formatNumber(value){return Number(value||0).toLocaleString("ja-JP");}
+function languageLabel(code){return ({ja:"日本語",en:"英語",ko:"韓国語",zh:"中国語"})[code]||code;}
+function showStatus(message,isError=false){statusBox.textContent=message;statusBox.className=message?`status show${isError?" error":""}`:"status";}
+function addCategoryOptions(nodes,depth){
+  for(const node of nodes||[]){
+    categoryMap.set(node.id,node);
+    const option=document.createElement("option");
+    option.value=node.id;option.textContent=`${"　".repeat(depth)}${node.name}`;
+    categorySelect.appendChild(option);
+    addCategoryOptions(node.items||[],depth+1);
+  }
+}
+function render(){
+  if(!rankingData)return;
+  const periodData=rankingData.periods[periodSelect.value];
+  if(!periodData){showStatus("選択した期間のランキングデータがありません。",true);rankingList.innerHTML="";resultCount.textContent="";emptyMessage.hidden=false;return;}
+  const language=languageSelect.value;
+  const selectedCategory=categorySelect.value==="all"?null:categoryMap.get(categorySelect.value);
+  let rows=selectedCategory?(selectedCategory.ranking||[]):(periodData.overall||[]);
+  rows=rows.map(row=>{
+    const displayedViews=language==="all"?row.total_views:((row.language_views||{})[language]||0);
+    const pageUrl=language==="all"?(row.pages&&(row.pages.ja||Object.values(row.pages)[0])):(row.pages&&row.pages[language]);
+    return {...row,displayedViews,pageUrl};
+  });
+  if(language!=="all"){
+    rows=rows.filter(row=>row.pages&&row.pages[language]);
+    rows.sort((a,b)=>b.displayedViews-a.displayedViews||a.name.localeCompare(b.name,"ja"));
+  }
+  let previousViews=null,previousRank=0;
+  rows.forEach((row,index)=>{if(index===0||row.displayedViews!==previousViews)previousRank=index+1;row.displayRank=previousRank;previousViews=row.displayedViews;});
+  rankingTitle.textContent=selectedCategory?`${selectedCategory.name}ランキング`:"総合ランキング";
+  resultCount.textContent=`${rows.length}件`;
+  periodDate.textContent=`${periodData.start_date} ～ ${periodData.end_date}`;
+  dataStatus.textContent=periodData.complete?"データ取得済み":`データ不足：取得済み ${periodData.available_days}/${periodData.days}日`;
+  if(periodData.complete)showStatus("");
+  else showStatus(`${periodSelect.value}日間のデータが揃っていません。閲覧数は取得できたデータ分の暫定値です。未取得日：${(periodData.missing_dates||[]).join("、")}`);
+  rankingList.innerHTML="";emptyMessage.hidden=rows.length!==0;
+  rows.forEach(row=>{
+    const li=document.createElement("li");li.className="ranking-row";
+    const name=row.pageUrl?`<a class="article-name" href="${escapeHtml(row.pageUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(row.name)}</a>`:`<span class="article-name">${escapeHtml(row.name)}</span>`;
+    const langText=language==="all"?"全言語合計":languageLabel(language);
+    li.innerHTML=`<span class="rank">${escapeHtml(row.displayRank)}</span><div>${name}<div class="article-meta">${escapeHtml(langText)}</div></div><span class="views">${formatNumber(row.displayedViews)} 回</span>`;
+    rankingList.appendChild(li);
+  });
+}
+function initialize(){
+  const dataElement=document.getElementById("ranking-data");
+  if(!dataElement){showStatus("ランキングデータがありません。read_csv.pyを実行してデータを埋め込んでください。",true);emptyMessage.hidden=false;return;}
+  try{rankingData=JSON.parse(dataElement.textContent);}
+  catch(error){showStatus("ランキングデータを読み込めません。read_csv.pyで再生成してください。",true);emptyMessage.hidden=false;return;}
+  const keys=Object.keys(rankingData.periods||{}).sort((a,b)=>Number(a)-Number(b));
+  periodSelect.innerHTML="";
+  keys.forEach(key=>{const option=document.createElement("option");option.value=key;option.textContent=`過去${key}日`;periodSelect.appendChild(option);});
+  if(keys.includes("30"))periodSelect.value="30";else if(keys.length)periodSelect.value=keys[keys.length-1];
+  (rankingData.languages||[]).forEach(language=>{const option=document.createElement("option");option.value=language;option.textContent=languageLabel(language);languageSelect.appendChild(option);});
+  addCategoryOptions(rankingData.categories||[],0);
+  periodSelect.addEventListener("change",render);
+  languageSelect.addEventListener("change",render);
+  categorySelect.addEventListener("change",render);
+  render();
+}
+initialize();
+})();
+</script>
 </body>
-
-    </html>
-    
+</html>
