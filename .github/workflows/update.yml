@@ -2,11 +2,11 @@ name: Daily Update
 
 on:
   schedule:
-    - cron: '0 1 * * *'  # 毎日午前10時（日本時間）に実行
-  workflow_dispatch:     # 手動実行も可能
+    - cron: '0 1 * * *'  # 毎日午前10時（日本時間）
+  workflow_dispatch:
 
 permissions:
-  contents: write  # ← これが重要！
+  contents: write
 
 jobs:
   build:
@@ -14,27 +14,33 @@ jobs:
 
     steps:
     - name: リポジトリをチェックアウト
-      uses: actions/checkout@v3
+      uses: actions/checkout@v4
 
     - name: Pythonをセットアップ
-      uses: actions/setup-python@v4
+      uses: actions/setup-python@v5
       with:
         python-version: '3.11'
 
     - name: 必要なパッケージをインストール
       run: |
-        pip install pandas requests jinja2 openpyxl
+        python -m pip install --upgrade pip
+        pip install requests
 
-    - name: データを生成
+    - name: Wikipediaデータを取得
       run: python generate.py
 
-    - name: HTMLを生成
+    - name: ランキングを生成
       run: python read_csv.py
 
     - name: 変更をコミットしてpush
       run: |
         git config user.name "github-actions[bot]"
         git config user.email "github-actions[bot]@users.noreply.github.com"
-        git add .
-        git commit -m "📊 自動更新: $(date '+%Y-%m-%d')"
-        git push
+        git add pageviews index.html
+
+        if ! git diff --cached --quiet; then
+          git commit -m "Daily update: $(date -u '+%Y-%m-%d')"
+          git push
+        else
+          echo "変更がないためコミットをスキップします。"
+        fi
