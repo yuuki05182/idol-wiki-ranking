@@ -88,7 +88,6 @@
         "en": "https://en.wikipedia.org/wiki/Fruits_Zipper"
       }
     }
-    
   ],
   "categories": [
     {
@@ -200,13 +199,15 @@
           "article_ids": [],
           "items": [
             {
-              "id": "fruitszipper-item",
+              "id": "fruits-zipper-item",
               "name": "FRUITS ZIPPER",
               "article_ids": [
                 "fruits-zipper"
               ],
               "items": []
-            },
+            }
+          ]
+        }
       ]
     }
   ]
