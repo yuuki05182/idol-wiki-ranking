@@ -65,8 +65,10 @@ footer{padding:3px 4px 0;color:var(--muted);font-size:11px;text-align:center}
 <!-- RANKING_DATA_END -->
 
 <script>
+
 (() => {
 "use strict";
+
 const periodSelect=document.getElementById("periodSelect");
 const languageSelect=document.getElementById("languageSelect");
 const categorySelect=document.getElementById("categorySelect");
@@ -77,82 +79,212 @@ const periodDate=document.getElementById("periodDate");
 const dataStatus=document.getElementById("dataStatus");
 const statusBox=document.getElementById("status");
 const emptyMessage=document.getElementById("emptyMessage");
-let rankingData=null;
-const categoryMap=new Map();
 
-function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function formatNumber(value){return Number(value||0).toLocaleString("ja-JP");}
-function languageLabel(code){return ({ja:"日本語",en:"英語",ko:"韓国語",zh:"中国語"})[code]||code;}
-function showStatus(message,isError=false){statusBox.textContent=message;statusBox.className=message?`status show${isError?" error":""}`:"status";}
+let rankingData=null;
+
+function escapeHtml(value){
+  return String(value).replace(/[&<>"']/g,c=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
+}
+
+function formatNumber(value){
+  return Number(value||0).toLocaleString("ja-JP");
+}
+
+function languageLabel(code){
+  return ({ja:"日本語",en:"英語",ko:"韓国語",zh:"中国語"})[code]||code;
+}
+
+function showStatus(message,isError=false){
+  statusBox.textContent=message;
+  statusBox.className=message?`status show${isError?" error":""}`:"status";
+}
+
 function addCategoryOptions(nodes,depth){
   for(const node of nodes||[]){
-    categoryMap.set(node.id,node);
     const option=document.createElement("option");
-    option.value=node.id;option.textContent=`${"　".repeat(depth)}${node.name}`;
+    option.value=node.id;
+    option.textContent=`${"　".repeat(depth)}${node.name}`;
     categorySelect.appendChild(option);
+
     addCategoryOptions(node.items||[],depth+1);
   }
+}
 
-  function findCategory(nodes,id){
+function findCategory(nodes,id){
   for(const node of nodes||[]){
     if(node.id===id)return node;
+
     const found=findCategory(node.items||[],id);
     if(found)return found;
   }
+
   return null;
-  }
-  
-  function render(){
+}
+
+function render(){
   if(!rankingData)return;
+
   const periodData=rankingData.periods[periodSelect.value];
-  if(!periodData){showStatus("選択した期間のランキングデータがありません。",true);rankingList.innerHTML="";resultCount.textContent="";emptyMessage.hidden=false;return;}
+
+  if(!periodData){
+    showStatus("選択した期間のランキングデータがありません。",true);
+    rankingList.innerHTML="";
+    resultCount.textContent="";
+    emptyMessage.hidden=false;
+    return;
+  }
+
   const language=languageSelect.value;
-  const selectedCategory=categorySelect.value==="all"?null:findCategory(periodData.categories||[],categorySelect.value);
-  let rows=selectedCategory?(selectedCategory.ranking||[]):(periodData.overall||[]);
+
+  const selectedCategory=categorySelect.value==="all"
+    ?null
+    :findCategory(periodData.categories||[],categorySelect.value);
+
+  let rows=selectedCategory
+    ?(selectedCategory.ranking||[])
+    :(periodData.overall||[]);
+
   rows=rows.map(row=>{
-    const displayedViews=language==="all"?row.total_views:((row.language_views||{})[language]||0);
-    const pageUrl=language==="all"?(row.pages&&(row.pages.ja||Object.values(row.pages)[0])):(row.pages&&row.pages[language]);
+    const displayedViews=language==="all"
+      ?row.total_views
+      :((row.language_views||{})[language]||0);
+
+    const pageUrl=language==="all"
+      ?(row.pages&&(row.pages.ja||Object.values(row.pages)[0]))
+      :(row.pages&&row.pages[language]);
+
     return {...row,displayedViews,pageUrl};
   });
+
   if(language!=="all"){
     rows=rows.filter(row=>row.pages&&row.pages[language]);
-    rows.sort((a,b)=>b.displayedViews-a.displayedViews||a.name.localeCompare(b.name,"ja"));
+    rows.sort((a,b)=>
+      b.displayedViews-a.displayedViews||
+      a.name.localeCompare(b.name,"ja")
+    );
   }
-  let previousViews=null,previousRank=0;
-  rows.forEach((row,index)=>{if(index===0||row.displayedViews!==previousViews)previousRank=index+1;row.displayRank=previousRank;previousViews=row.displayedViews;});
-  rankingTitle.textContent=selectedCategory?`${selectedCategory.name}ランキング`:"総合ランキング";
+
+  let previousViews=null;
+  let previousRank=0;
+
+  rows.forEach((row,index)=>{
+    if(index===0||row.displayedViews!==previousViews){
+      previousRank=index+1;
+    }
+
+    row.displayRank=previousRank;
+    previousViews=row.displayedViews;
+  });
+
+  rankingTitle.textContent=selectedCategory
+    ?`${selectedCategory.name}ランキング`
+    :"総合ランキング";
+
   resultCount.textContent=`${rows.length}件`;
-  periodDate.textContent=`${periodData.start_date} ～ ${periodData.end_date}`;
-  dataStatus.textContent=periodData.complete?"データ取得済み":`データ不足：取得済み ${periodData.available_days}/${periodData.days}日`;
-  if(periodData.complete)showStatus("");
-  else showStatus(`${periodSelect.value}日間のデータが揃っていません。閲覧数は取得できたデータ分の暫定値です。未取得日：${(periodData.missing_dates||[]).join("、")}`);
-  rankingList.innerHTML="";emptyMessage.hidden=rows.length!==0;
+
+  periodDate.textContent=
+    `${periodData.start_date} ～ ${periodData.end_date}`;
+
+  dataStatus.textContent=periodData.complete
+    ?"データ取得済み"
+    :`データ不足：取得済み ${periodData.available_days}/${periodData.days}日`;
+
+  if(periodData.complete){
+    showStatus("");
+  }else{
+    showStatus(
+      `${periodSelect.value}日間のデータが揃っていません。閲覧数は取得できたデータ分の暫定値です。未取得日：${(periodData.missing_dates||[]).join("、")}`
+    );
+  }
+
+  rankingList.innerHTML="";
+  emptyMessage.hidden=rows.length!==0;
+
   rows.forEach(row=>{
-    const li=document.createElement("li");li.className="ranking-row";
-    const name=row.pageUrl?`<a class="article-name" href="${escapeHtml(row.pageUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(row.name)}</a>`:`<span class="article-name">${escapeHtml(row.name)}</span>`;
-    const langText=language==="all"?"全言語合計":languageLabel(language);
-    li.innerHTML=`<span class="rank">${escapeHtml(row.displayRank)}</span><div>${name}<div class="article-meta">${escapeHtml(langText)}</div></div><span class="views">${formatNumber(row.displayedViews)} 回</span>`;
+    const li=document.createElement("li");
+    li.className="ranking-row";
+
+    const name=row.pageUrl
+      ?`<a class="article-name" href="${escapeHtml(row.pageUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(row.name)}</a>`
+      :`<span class="article-name">${escapeHtml(row.name)}</span>`;
+
+    const langText=language==="all"
+      ?"全言語合計"
+      :languageLabel(language);
+
+    li.innerHTML=
+      `<span class="rank">${escapeHtml(row.displayRank)}</span><div>${name}<div class="article-meta">${escapeHtml(langText)}</div></div><span class="views">${formatNumber(row.displayedViews)} 回</span>`;
+
     rankingList.appendChild(li);
   });
 }
+
 function initialize(){
   const dataElement=document.getElementById("ranking-data");
-  if(!dataElement){showStatus("ランキングデータがありません。read_csv.pyを実行してデータを埋め込んでください。",true);emptyMessage.hidden=false;return;}
-  try{rankingData=JSON.parse(dataElement.textContent);}
-  catch(error){showStatus("ランキングデータを読み込めません。read_csv.pyで再生成してください。",true);emptyMessage.hidden=false;return;}
-  const keys=Object.keys(rankingData.periods||{}).sort((a,b)=>Number(a)-Number(b));
+
+  if(!dataElement){
+    showStatus("ランキングデータがありません。read_csv.pyを実行してデータを埋め込んでください。",true);
+    emptyMessage.hidden=false;
+    return;
+  }
+
+  try{
+    rankingData=JSON.parse(dataElement.textContent);
+  }catch(error){
+    showStatus("ランキングデータを読み込めません。read_csv.pyで再生成してください。",true);
+    emptyMessage.hidden=false;
+    return;
+  }
+
+  const keys=Object.keys(rankingData.periods||{})
+    .sort((a,b)=>Number(a)-Number(b));
+
   periodSelect.innerHTML="";
-  keys.forEach(key=>{const option=document.createElement("option");option.value=key;option.textContent=`過去${key}日`;periodSelect.appendChild(option);});
-  if(keys.includes("30"))periodSelect.value="30";else if(keys.length)periodSelect.value=keys[keys.length-1];
-  (rankingData.languages||[]).forEach(language=>{const option=document.createElement("option");option.value=language;option.textContent=languageLabel(language);languageSelect.appendChild(option);});
+
+  keys.forEach(key=>{
+    const option=document.createElement("option");
+    option.value=key;
+    option.textContent=`過去${key}日`;
+    periodSelect.appendChild(option);
+  });
+
+  if(keys.includes("30")){
+    periodSelect.value="30";
+  }else if(keys.length){
+    periodSelect.value=keys[keys.length-1];
+  }
+
+  languageSelect.innerHTML='<option value="all">全言語合計</option>';
+
+  (Object.keys(rankingData.periods[keys[0]]?.languages||{}))
+    .forEach(language=>{
+      const option=document.createElement("option");
+      option.value=language;
+      option.textContent=languageLabel(language);
+      languageSelect.appendChild(option);
+    });
+
+  categorySelect.innerHTML='<option value="all">総合ランキング</option>';
+
   addCategoryOptions(rankingData.categories||[],0);
+
   periodSelect.addEventListener("change",render);
   languageSelect.addEventListener("change",render);
   categorySelect.addEventListener("change",render);
+
   render();
 }
+
 initialize();
+
 })();
+
 </script>
 </body>
 </html>
