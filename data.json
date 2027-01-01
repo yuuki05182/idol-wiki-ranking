@@ -145,6 +145,20 @@
       }
     },
     {
+      "id": "itomomoka",
+      "name": "伊藤百花",
+      "pages": {
+        "ja": "https://ja.wikipedia.org/wiki/%E4%BC%8A%E8%97%A4%E7%99%BE%E8%8A%B1"
+      }
+    },
+    {
+      "id": "inouenagi",
+      "name": "井上和",
+      "pages": {
+        "ja": "https://ja.wikipedia.org/wiki/%E4%BA%95%E4%B8%8A%E5%92%8C"
+      }
+    },
+    {
       "id": "barcelona",
       "name": "Barcelona",
       "pages": {
@@ -272,7 +286,16 @@
               "article_ids": [
                 "nogizaka46"
               ],
-              "items": []
+              "items": [
+               {
+                  "id": "inouenagi-item",
+                  "name": "井上和",
+                  "article_ids": [
+                    "inouenagi"
+                  ],
+                  "items": []
+               } 
+              ]
             },
             {
               "id": "akb48-item",
@@ -280,7 +303,16 @@
               "article_ids": [
                 "akb48"
               ],
-              "items": []
+              "items": [
+               {
+                  "id": "itomomoka-item",
+                  "name": "伊藤百花",
+                  "article_ids": [
+                    "itomomoka"
+                  ],
+                  "items": []
+               } 
+              ]
             },
             {
               "id": "boku-ga-mitakatta-aozora-item",
