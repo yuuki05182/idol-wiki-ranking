@@ -99,6 +99,23 @@
       }
     },
     {
+      "id": "=love",
+      "name": "=LOVE",
+      "pages": {
+        "ja": "https://ja.wikipedia.org/wiki/%3DLOVE",
+        "en": "https://en.wikipedia.org/wiki/%3DLove",
+        "es": "https://es.wikipedia.org/wiki/%3DLove"
+      }
+    },
+    {
+      "id": "cutie-street",
+      "name": "CUTIE STREET",
+      "pages": {
+        "ja": "https://ja.wikipedia.org/wiki/CUTIE_STREET",
+        "en": "https://en.wikipedia.org/wiki/Fruits_Zipper"
+      }
+    },
+    {
       "id": "realmadrid",
       "name": "Real Madrid",
       "pages": {
@@ -257,6 +274,22 @@
               "name": "FRUITS ZIPPER",
               "article_ids": [
                 "fruits-zipper"
+              ],
+              "items": []
+            },
+            {
+              "id": "=love-item",
+              "name": "=LOVE",
+              "article_ids": [
+                "=love"
+              ],
+              "items": []
+            },
+            {
+              "id": "cutie-street-item",
+              "name": "CUTIE STREET",
+              "article_ids": [
+                "cutie-street"
               ],
               "items": []
             }
