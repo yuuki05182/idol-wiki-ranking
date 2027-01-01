@@ -146,6 +146,86 @@
       }
     },
     {
+      "id": "wonhee",
+      "name": "ウォンヒ",
+      "pages": {
+        "ja": "https://ja.wikipedia.org/wiki/%E3%82%A4%E3%83%BB%E3%82%A6%E3%82%A9%E3%83%B3%E3%83%92"
+      }
+    },
+    {
+      "id": "iroha",
+      "name": "イロハ",
+      "pages": {
+        "ja": "https://ja.wikipedia.org/wiki/%E5%A4%96%E8%96%97%E5%BD%A9%E7%BE%BD"
+      }
+    },
+    {
+      "id": "moka",
+      "name": "モカ",
+      "pages": {
+        "ja": "https://ja.wikipedia.org/wiki/%E5%A2%83%E8%90%8C%E8%8A%B1"
+      }
+    },
+    {
+      "id": "yunah",
+      "name": "ユナ",
+      "pages": {
+        "ja": "https://ja.wikipedia.org/wiki/%E3%83%8E%E3%83%BB%E3%83%A6%E3%83%8A"
+      }
+    },
+    {
+      "id": "minju",
+      "name": "ミンジュ",
+      "pages": {
+        "ja": "https://ja.wikipedia.org/wiki/%E3%83%91%E3%82%AF%E3%83%BB%E3%83%9F%E3%83%B3%E3%82%B8%E3%83%A5"
+      }
+    },
+    {
+      "id": "sakura",
+      "name": "サクラ",
+      "pages": {
+        "ja": "https://ja.wikipedia.org/wiki/%E5%AE%AE%E8%84%87%E5%92%B2%E8%89%AF",
+        "en": "https://en.wikipedia.org/wiki/Sakura_Miyawaki",
+        "es": "https://es.wikipedia.org/wiki/Sakura_Miyawaki"
+      }
+    },
+    {
+      "id": "kazuha",
+      "name": "カズハ",
+      "pages": {
+        "ja": "https://ja.wikipedia.org/wiki/%E4%B8%AD%E6%9D%91%E4%B8%80%E8%91%89",
+        "en": "https://en.wikipedia.org/wiki/Kazuha_(singer)",
+        "es": "https://es.wikipedia.org/wiki/Kazuha"
+      }
+    },
+    {
+      "id": "chaewon",
+      "name": "チェウォン",
+      "pages": {
+        "ja": "https://ja.wikipedia.org/wiki/%E3%82%AD%E3%83%A0%E3%83%BB%E3%83%81%E3%82%A7%E3%82%A6%E3%82%A9%E3%83%B3",
+        "en": "https://en.wikipedia.org/wiki/Kim_Chaewon",
+        "es": "https://es.wikipedia.org/wiki/Kim_Chae-won_(cantante)"
+      }
+    },
+    {
+      "id": "yunjin",
+      "name": "ユンジン",
+      "pages": {
+        "ja": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%BB%E3%83%A6%E3%83%B3%E3%82%B8%E3%83%B3",
+        "en": "https://en.wikipedia.org/wiki/Huh_Yunjin",
+        "es": "https://es.wikipedia.org/wiki/Huh_Yun-jin"
+      }
+    },
+    {
+      "id": "eunchae",
+      "name": "ウンチェ",
+      "pages": {
+        "ja": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%B3%E3%83%BB%E3%82%A6%E3%83%B3%E3%83%81%E3%82%A7",
+        "en": "https://en.wikipedia.org/wiki/Hong_Eunchae",
+        "es": "https://es.wikipedia.org/wiki/Hong_Eunchae"
+      }
+    },
+    {
       "id": "babymonster",
       "name": "BABYMONSTER",
       "pages": {
@@ -153,7 +233,7 @@
         "en": "https://en.wikipedia.org/wiki/Babymonster",
         "ko": "https://ko.wikipedia.org/wiki/%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%AA%AC%EC%8A%A4%ED%84%B0",
         "es": "https://es.wikipedia.org/wiki/BabyMonster"
-        }
+      }
     }
   ],
   "categories": [
@@ -223,7 +303,48 @@
               "article_ids": [
                 "illit"
               ],
-              "items": []
+              "items": [
+                {
+                  "id": "wonhee-item",
+                  "name": "ウォンヒ",
+                  "article_ids": [
+                    "wonhee"
+                  ],
+                  "items": []
+                },
+                {
+                  "id": "iroha-item",
+                  "name": "イロハ",
+                  "article_ids": [
+                    "iroha"
+                  ],
+                  "items": []
+                },
+                {
+                  "id": "moka-item",
+                  "name": "モカ",
+                  "article_ids": [
+                    "moka"
+                  ],
+                  "items": []
+                },
+                {
+                  "id": "yunah-item",
+                  "name": "ユナ",
+                  "article_ids": [
+                    "yunah"
+                  ],
+                  "items": []
+                },
+                {
+                  "id": "minju-item",
+                  "name": "ミンジュ",
+                  "article_ids": [
+                    "minju"
+                  ],
+                  "items": []
+                }
+              ]
             },
             {
               "id": "le-sserafim-item",
@@ -231,7 +352,48 @@
               "article_ids": [
                 "le-sserafim"
               ],
-              "items": []
+              "items": [
+                {
+                  "id": "sakura-item",
+                  "name": "サクラ",
+                  "article_ids": [
+                    "sakura"
+                  ],
+                  "items": []
+                },
+                {
+                  "id": "kazuha-item",
+                  "name": "カズハ",
+                  "article_ids": [
+                    "kazuha"
+                  ],
+                  "items": []
+                },
+                {
+                  "id": "chaewon-item",
+                  "name": "チェウォン",
+                  "article_ids": [
+                    "chaewon"
+                  ],
+                  "items": []
+                },
+                {
+                  "id": "yunjin-item",
+                  "name": "ユンジン",
+                  "article_ids": [
+                    "yunjin"
+                  ],
+                  "items": []
+                },
+                {
+                  "id": "eunchae-item",
+                  "name": "ウンチェ",
+                  "article_ids": [
+                    "eunchae"
+                  ],
+                  "items": []
+                }
+              ]
             },
             {
               "id": "newjeans-item",
