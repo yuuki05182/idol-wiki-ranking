@@ -92,6 +92,16 @@ function addCategoryOptions(nodes,depth){
     categorySelect.appendChild(option);
     addCategoryOptions(node.items||[],depth+1);
   }
+
+  function findCategory(nodes,id){
+  for(const node of nodes||[]){
+    if(node.id===id)return node;
+    const found=findCategory(node.items||[],id);
+    if(found)return found;
+  }
+  return null;
+  }
+  
 }
 function render(){
   if(!rankingData)return;
