@@ -148,14 +148,16 @@
       "id": "itomomoka",
       "name": "伊藤百花",
       "pages": {
-        "ja": "https://ja.wikipedia.org/wiki/%E4%BC%8A%E8%97%A4%E7%99%BE%E8%8A%B1"
+        "ja": "https://ja.wikipedia.org/wiki/%E4%BC%8A%E8%97%A4%E7%99%BE%E8%8A%B1",
+        "en": "https://ja.wikipedia.org/wiki/%E4%BC%8A%E8%97%A4%E7%99%BE%E8%8A%B1#"
       }
     },
     {
       "id": "inouenagi",
       "name": "井上和",
       "pages": {
-        "ja": "https://ja.wikipedia.org/wiki/%E4%BA%95%E4%B8%8A%E5%92%8C"
+        "ja": "https://ja.wikipedia.org/wiki/%E4%BA%95%E4%B8%8A%E5%92%8C",
+        "en": "https://en.wikipedia.org/wiki/Nagi_Inoue"
       }
     },
     {
