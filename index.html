@@ -98,7 +98,7 @@ function render(){
   const periodData=rankingData.periods[periodSelect.value];
   if(!periodData){showStatus("選択した期間のランキングデータがありません。",true);rankingList.innerHTML="";resultCount.textContent="";emptyMessage.hidden=false;return;}
   const language=languageSelect.value;
-  const selectedCategory=categorySelect.value==="all"?null:categoryMap.get(categorySelect.value);
+  const selectedCategory=categorySelect.value==="all"?null:findCategory(periodData.categories||[],categorySelect.value);
   let rows=selectedCategory?(selectedCategory.ranking||[]):(periodData.overall||[]);
   rows=rows.map(row=>{
     const displayedViews=language==="all"?row.total_views:((row.language_views||{})[language]||0);
