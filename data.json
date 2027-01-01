@@ -111,11 +111,28 @@
       }
     },
     {
+      "id": "juice-equal-juice",
+      "name": "Juice=Juice",
+      "pages": {
+        "ja": "https://ja.wikipedia.org/wiki/Juice%3DJuice",
+        "en": "https://en.wikipedia.org/wiki/Juice%3DJuice",
+        "es": "https://es.wikipedia.org/wiki/Juice%3DJuice"
+      }
+    },
+    {
+      "id": "candy-tune",
+      "name": "CANDY TUNE",
+      "pages": {
+        "ja": "https://ja.wikipedia.org/wiki/CANDY_TUNE",
+        "en": "https://en.wikipedia.org/wiki/Candy_Tune"
+      }
+    },
+    {
       "id": "cutie-street",
       "name": "CUTIE STREET",
       "pages": {
         "ja": "https://ja.wikipedia.org/wiki/CUTIE_STREET",
-        "en": "https://en.wikipedia.org/wiki/Fruits_Zipper"
+        "en": "https://en.wikipedia.org/wiki/Cutie_Street"
       }
     },
     {
@@ -456,6 +473,22 @@
               "name": "CUTIE STREET",
               "article_ids": [
                 "cutie-street"
+              ],
+              "items": []
+            },
+            {
+              "id": "juice-equal-juice-item",
+              "name": "Juice=Juice",
+              "article_ids": [
+                "juice-equal-juice"
+              ],
+              "items": []
+            },
+            {
+              "id": "candy-tune-item",
+              "name": "CANDY TUNE",
+              "article_ids": [
+                "candy-tune"
               ],
               "items": []
             }
