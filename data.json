@@ -98,7 +98,26 @@
       "name": "Real Madrid",
       "pages": {
         "ja": "https://ja.wikipedia.org/wiki/%E3%83%AC%E3%82%A2%E3%83%AB%E3%83%BB%E3%83%9E%E3%83%89%E3%83%AA%E3%83%BC%E3%83%89",
-        "en": "https://en.wikipedia.org/wiki/Real_Madrid_CF"
+        "en": "https://en.wikipedia.org/wiki/Real_Madrid_CF",
+        "es": "https://es.wikipedia.org/wiki/Real_Madrid_Club_de_F%C3%BAtbol?wprov=sfla1"
+      }
+    },
+    {
+      "id": "barcelona",
+      "name": "Barcelona",
+      "pages": {
+        "ja": "https://ja.wikipedia.org/wiki/FC%E3%83%90%E3%83%AB%E3%82%BB%E3%83%AD%E3%83%8A",
+        "en": "https://en.wikipedia.org/wiki/FC_Barcelona",
+        "es": "https://es.wikipedia.org/wiki/F%C3%BAtbol_Club_Barcelona"
+      }
+    },
+    {
+      "id": "arsenal",
+      "name": "Arsenal",
+      "pages": {
+        "ja": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%BC%E3%82%BB%E3%83%8A%E3%83%ABFC",
+        "en": "https://en.wikipedia.org/wiki/Arsenal_F.C.",
+        "es": "https://es.wikipedia.org/wiki/Arsenal_Football_Club"
       }
     }
   ],
@@ -240,6 +259,30 @@
               "name": "Real Madrid",
               "article_ids": [
                 "realmadrid"
+              ],
+              "items": []
+            },
+            {
+              "id": "barcelona-item",
+              "name": "Barcelona",
+              "article_ids": [
+                "barcelona"
+              ],
+              "items": []
+            }
+          ]
+        },
+        {
+          "id": "england",
+          "name": "イングランド",
+          "children_label": "チーム",
+          "article_ids": [],
+          "items": [
+            {
+              "id": "arsenal-item",
+              "name": "Arsenal",
+              "article_ids": [
+                "arsenal"
               ],
               "items": []
             }
