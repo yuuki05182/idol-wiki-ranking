@@ -120,6 +120,14 @@
         "es": "https://es.wikipedia.org/wiki/Arsenal_Football_Club"
       }
     }
+      "id": "babymonster",
+      "name": "BABYMONSTER",
+      "pages": {
+        "ja": "https://ja.wikipedia.org/wiki/BABYMONSTER",
+        "en": "https://en.wikipedia.org/wiki/Babymonster",
+        "ko": "https://ko.wikipedia.org/wiki/%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%AA%AC%EC%8A%A4%ED%84%B0"
+      }
+    }
   ],
   "categories": [
     {
@@ -219,6 +227,14 @@
               "name": "IVE",
               "article_ids": [
                 "ive"
+              ],
+              "items": []
+            },
+            {
+              "id": "babymonster-item",
+              "name": "BABYMONSTER",
+              "article_ids": [
+                "babymonster"
               ],
               "items": []
             }
