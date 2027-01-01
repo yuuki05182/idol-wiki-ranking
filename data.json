@@ -92,6 +92,14 @@
         "ja": "https://ja.wikipedia.org/wiki/FRUITS_ZIPPER",
         "en": "https://en.wikipedia.org/wiki/Fruits_Zipper"
       }
+    },
+    {
+      "id": "realmadrid",
+      "name": "Real Madrid",
+      "pages": {
+        "ja": "https://ja.wikipedia.org/wiki/%E3%83%AC%E3%82%A2%E3%83%AB%E3%83%BB%E3%83%9E%E3%83%89%E3%83%AA%E3%83%BC%E3%83%89",
+        "en": "https://en.wikipedia.org/wiki/Real_Madrid_CF"
+      }
     }
   ],
   "categories": [
@@ -208,6 +216,30 @@
               "name": "FRUITS ZIPPER",
               "article_ids": [
                 "fruits-zipper"
+              ],
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "soccer",
+      "name": "サッカー",
+      "children_label": "国",
+      "article_ids": [],
+      "items": [
+        {
+          "id": "spain",
+          "name": "スペイン",
+          "children_label": "チーム",
+          "article_ids": [],
+          "items": [
+            {
+              "id": "realmadrid-item",
+              "name": "Real Madrid",
+              "article_ids": [
+                "realmadrid"
               ],
               "items": []
             }
