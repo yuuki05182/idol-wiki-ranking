@@ -45,7 +45,8 @@
       "name": "ILLIT",
       "pages": {
         "ja": "https://ja.wikipedia.org/wiki/ILLIT",
-        "en": "https://en.wikipedia.org/wiki/Illit"
+        "en": "https://en.wikipedia.org/wiki/Illit",
+        "ko": "https://ko.wikipedia.org/wiki/ILLIT"
       }
     },
     {
@@ -62,7 +63,8 @@
       "name": "NewJeans",
       "pages": {
         "ja": "https://ja.wikipedia.org/wiki/NewJeans",
-        "en": "https://en.wikipedia.org/wiki/NewJeans"
+        "en": "https://en.wikipedia.org/wiki/NewJeans",
+        "ko": "https://ko.wikipedia.org/wiki/NewJeans"
       }
     },
     {
@@ -70,7 +72,8 @@
       "name": "Kep1er",
       "pages": {
         "ja": "https://ja.wikipedia.org/wiki/Kep1er",
-        "en": "https://en.wikipedia.org/wiki/Kep1er"
+        "en": "https://en.wikipedia.org/wiki/Kep1er",
+        "ko": "https://ko.wikipedia.org/wiki/%EC%BC%80%ED%94%8C%EB%9F%AC_(%EC%9D%8C%EC%95%85_%EA%B7%B8%EB%A3%B9)"
       }
     },
     {
@@ -79,6 +82,7 @@
       "pages": {
         "ja": "https://ja.wikipedia.org/wiki/IVE_(音楽グループ)",
         "en": "https://en.wikipedia.org/wiki/Ive_(group)"
+        "ko": "https://ko.wikipedia.org/wiki/IVE"
       }
     },
     {
