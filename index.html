@@ -102,8 +102,7 @@ function addCategoryOptions(nodes,depth){
   return null;
   }
   
-}
-function render(){
+  function render(){
   if(!rankingData)return;
   const periodData=rankingData.periods[periodSelect.value];
   if(!periodData){showStatus("選択した期間のランキングデータがありません。",true);rankingList.innerHTML="";resultCount.textContent="";emptyMessage.hidden=false;return;}
