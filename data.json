@@ -46,7 +46,8 @@
       "pages": {
         "ja": "https://ja.wikipedia.org/wiki/ILLIT",
         "en": "https://en.wikipedia.org/wiki/Illit",
-        "ko": "https://ko.wikipedia.org/wiki/ILLIT"
+        "ko": "https://ko.wikipedia.org/wiki/ILLIT",
+        "es": "https://es.wikipedia.org/wiki/Illit"
       }
     },
     {
@@ -55,7 +56,8 @@
       "pages": {
         "ja": "https://ja.wikipedia.org/wiki/LE_SSERAFIM",
         "en": "https://en.wikipedia.org/wiki/Le_Sserafim",
-        "ko": "https://ko.wikipedia.org/wiki/LE_SSERAFIM"
+        "ko": "https://ko.wikipedia.org/wiki/LE_SSERAFIM",
+        "es": "https://es.wikipedia.org/wiki/Le_Sserafim"
       }
     },
     {
@@ -72,7 +74,7 @@
       "name": "Kep1er",
       "pages": {
         "ja": "https://ja.wikipedia.org/wiki/Kep1er",
-        "en": "https://en.wikipedia.org/wiki/Kep1er",
+        "en": "https"://en.wikipedia.org/wiki/Kep1er",
         "ko": "https://ko.wikipedia.org/wiki/%EC%BC%80%ED%94%8C%EB%9F%AC_(%EC%9D%8C%EC%95%85_%EA%B7%B8%EB%A3%B9)"
       }
     },
