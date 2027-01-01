@@ -79,7 +79,16 @@
         "ja": "https://ja.wikipedia.org/wiki/IVE_(音楽グループ)",
         "en": "https://en.wikipedia.org/wiki/Ive_(group)"
       }
+    },
+    {
+      "id": "fruits-zipper",
+      "name": "FRUITS ZIPPER",
+      "pages": {
+        "ja": "https://ja.wikipedia.org/wiki/FRUITS_ZIPPER",
+        "en": "https://en.wikipedia.org/wiki/Fruits_Zipper"
+      }
     }
+    
   ],
   "categories": [
     {
@@ -183,7 +192,21 @@
               "items": []
             }
           ]
-        }
+        },
+        {
+          "id": "group-c",
+          "name": "グループC",
+          "children_label": "アーティスト",
+          "article_ids": [],
+          "items": [
+            {
+              "id": "fruitszipper-item",
+              "name": "FRUITS ZIPPER",
+              "article_ids": [
+                "fruits-zipper"
+              ],
+              "items": []
+            },
       ]
     }
   ]
