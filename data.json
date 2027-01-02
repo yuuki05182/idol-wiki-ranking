@@ -267,6 +267,16 @@
         "ko": "https://ko.wikipedia.org/wiki/%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%AA%AC%EC%8A%A4%ED%84%B0",
         "es": "https://es.wikipedia.org/wiki/BabyMonster"
       }
+    },
+    {
+      "id": "babymetal",
+      "name": "BABYMETAL",
+      "pages": {
+        "ja": "https://ja.wikipedia.org/wiki/BABYMETAL",
+        "en": "https://en.wikipedia.org/wiki/Babymetal",
+        "ko": "https://ko.wikipedia.org/wiki/BABYMETAL",
+        "es": "https://es.wikipedia.org/wiki/Babymetal"
+      }
     }
   ],
   "categories": [
@@ -499,6 +509,14 @@
               "name": "=LOVE",
               "article_ids": [
                 "equal-love"
+              ],
+              "items": []
+            },
+            {
+              "id": "babymetal-item",
+              "name": "BABYMETAL",
+              "article_ids": [
+                "babymetal"
               ],
               "items": []
             },
